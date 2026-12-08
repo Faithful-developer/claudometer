@@ -51,12 +51,12 @@ Homebrew, the install script and **Install Update** skip this step.
 - *Optional, off by default:* a claude.ai `sessionKey` you paste in yourself (see [claude.ai backup](#optional-claudeai-backup)).
 - *Only when you save a session key:* the organization ID in Claude Code's `~/.claude.json`, to tell whether the key belongs to your Claude Code account or to [another account](#optional-more-accounts). Nothing else in that file is read.
 
-**Sends** a check-in once a day, so the developer can count how many people use Claudometer: a random ID made on your Mac, the app version, language and macOS version. Nothing about your Claude account or usage; the server stores no IP addresses and deletes rows after 90 days. To turn it off (this also forgets the ID), switch off **Settings → General → Privacy → Send a daily anonymous check-in**.
+**Sends** a check-in once a day, so the developer can count how many people use Claudometer: a random ID made on your Mac, the app version, language and macOS version. Nothing about your Claude account or usage; the server stores no IP addresses and deletes rows after 90 days. The same values also go to [TelemetryDeck](https://telemetrydeck.com), with the ID hashed, to count active users. To turn it off (this also forgets the ID), switch off **Settings → General → Privacy → Send a daily anonymous check-in**.
 
 **Never**
 - Never writes a token or key to disk, `UserDefaults`, logs or the widget's folder. Tokens stay in memory; the optional session key lives only in Claudometer's own Keychain item.
 - Never logs credentials or usage.
-- Never talks to any server except Anthropic (`api.anthropic.com`, and `claude.ai` only if you enable the backup), GitHub (`api.github.com`, a daily anonymous check for new releases, and `github.com` when you install an update) and the check-in counter above (`claudometer-stats.claudometer.workers.dev`).
+- Never talks to any server except Anthropic (`api.anthropic.com`, and `claude.ai` only if you enable the backup), GitHub (`api.github.com`, a daily anonymous check for new releases, and `github.com` when you install an update) and the check-in counter above (`claudometer-stats.claudometer.workers.dev` and TelemetryDeck's `nom.telemetrydeck.com`).
 
 ### About the Keychain prompt
 
